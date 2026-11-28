@@ -72,6 +72,20 @@ On/Off Notifications**). Your choice is remembered across windows and workspaces
 
 ![A notification telling you a terminal needs your attention](media/notification.png)
 
+**Git:** when you select a terminal, Airport opens its git repository in VS Code's own **Source
+Control** view, even when the terminal's folder isn't a workspace folder. So you get all of
+built-in Git there: commit, stage and unstage, push, pull, fetch, merge, stash, diffs and file
+status. Switch to another terminal and Airport swaps in that terminal's repository.
+
+- An **Airport** section in the Source Control view always shows which terminal's repository is
+  there, for example `claude-api → my-repo (opened by Airport)`. Click it to jump back to the
+  terminal. The repository's own row also gets the ✈ Airport icon, which, like other row icons,
+  shows on hover.
+- Your workspace folders' repositories are never closed by Airport.
+- Click the source-control icon in the Files view title (**Airport: Show Terminal's Repository in
+  Source Control**) to go there directly.
+- Turn this off with **Settings → Airport → Git: Follow Terminal** (`airport.git.followTerminal`).
+
 ## Requirements
 
 - VS Code 1.93 or newer.
@@ -83,8 +97,12 @@ On/Off Notifications**). Your choice is remembered across windows and workspaces
 
 ## Known limitations
 
-- No built-in diff viewer — use VS Code's Source Control view for that (works when a terminal's
-  folder is also a workspace folder).
+- No built-in diff viewer of its own: diffs and every other git operation happen in VS Code's
+  Source Control view, which Airport points at the selected terminal's repository. This needs
+  VS Code's built-in Git extension to be enabled.
+- Each repository Airport closes when you switch terminals is added to built-in Git's
+  **Reopen Closed Repositories** list. That's harmless; Airport reopens it whenever you select its
+  terminal again.
 - A terminal's VS Code tab name can't be changed after it's created, due to a VS Code API
   limitation; renaming a terminal in the sidebar keeps working, it just doesn't rename the
   underlying tab.

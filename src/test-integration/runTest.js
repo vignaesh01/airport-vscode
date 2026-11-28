@@ -15,7 +15,15 @@ async function main() {
     vscodeExecutablePath,
     extensionDevelopmentPath,
     extensionTestsPath,
-    launchArgs: [workspaceDir, '--disable-extensions', '--skip-welcome', '--skip-release-notes'],
+    // Fresh user-data dir per run: the shared default restores every earlier
+    // run's window, and each restored window runs the suite too, concurrently.
+    launchArgs: [
+      workspaceDir,
+      '--disable-extensions',
+      '--skip-welcome',
+      '--skip-release-notes',
+      `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), 'airport-test-userdata-'))}`
+    ],
     extensionTestsEnv: { AIRPORT_TEST_WORKSPACE: workspaceDir }
   })
 }

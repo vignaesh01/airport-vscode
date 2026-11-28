@@ -34,6 +34,13 @@
           "id": "airport.files",
           "name": "Files"
         }
+      ],
+      "scm": [
+        {
+          "id": "airport.scmTerminal",
+          "name": "Airport",
+          "icon": "resources/airport.svg"
+        }
       ]
     },
     "viewsWelcome": [
@@ -41,6 +48,16 @@
         "view": "airport.files",
         "contents": "Select a terminal to see its files here.",
         "when": "!airport.hasActiveTerminal"
+      },
+      {
+        "view": "airport.scmTerminal",
+        "contents": "Select an Airport terminal in a git repository to see it in Source Control.\n[Open Airport](command:workbench.view.extension.airport)",
+        "when": "config.airport.git.followTerminal"
+      },
+      {
+        "view": "airport.scmTerminal",
+        "contents": "Airport isn't opening terminal repositories here because **Git: Follow Terminal** is off.\n[Turn On](command:workbench.action.openSettings?%5B%22airport.git.followTerminal%22%5D)",
+        "when": "!config.airport.git.followTerminal"
       }
     ],
     "configuration": {
@@ -66,6 +83,11 @@
             "Shell"
           ],
           "markdownDescription": "Agent shown first and preselected in the agent picker, and offered as **Duplicate with ⟨agent⟩ ★** when right-clicking a terminal. You can also set it by clicking ☆ next to an agent in the picker."
+        },
+        "airport.git.followTerminal": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Open the selected terminal's git repository in VS Code's **Source Control** view (even when it isn't a workspace folder), and close it again when you switch to another terminal. Repositories Airport didn't open, such as your workspace folders', are never closed. Repositories Airport opened are marked with the ✈ Airport icon."
         }
       }
     },
@@ -182,6 +204,19 @@
         "command": "airport.filesRefresh",
         "title": "Airport: Refresh Files",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "airport.scm.show",
+        "title": "Airport: Show Terminal's Repository in Source Control",
+        "icon": "$(source-control)"
+      },
+      {
+        "command": "airport.scm.revealTerminal",
+        "title": "Opened by Airport for the selected terminal (click to show it)",
+        "icon": {
+          "light": "resources/airport-light.svg",
+          "dark": "resources/airport-dark.svg"
+        }
       }
     ],
     "menus": {
@@ -221,6 +256,14 @@
         {
           "command": "airport.duplicateWithFavorite.shell",
           "when": "false"
+        },
+        {
+          "command": "airport.scm.show",
+          "when": "airport.hasActiveTerminal"
+        },
+        {
+          "command": "airport.scm.revealTerminal",
+          "when": "false"
         }
       ],
       "view/title": [
@@ -244,6 +287,11 @@
         {
           "command": "airport.turnOnOsNotifications",
           "when": "view == airport.terminals && !airport.osNotificationsEnabled"
+        },
+        {
+          "command": "airport.scm.show",
+          "when": "view == airport.files && airport.hasActiveTerminal",
+          "group": "navigation"
         },
         {
           "command": "airport.filesRefresh",
@@ -341,6 +389,20 @@
           "command": "airport.file.delete",
           "when": "view == airport.files && viewItem == airportFileEntry",
           "group": "4_modification@2"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "airport.scm.revealTerminal",
+          "when": "scmProvider == git && scmProviderRootUri in airport.terminalRepos",
+          "group": "navigation@0"
+        }
+      ],
+      "scm/repository": [
+        {
+          "command": "airport.scm.revealTerminal",
+          "when": "scmProvider == git && scmProviderRootUri in airport.terminalRepos",
+          "group": "inline"
         }
       ]
     },
