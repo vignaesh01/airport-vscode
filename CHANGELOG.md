@@ -10,6 +10,9 @@ All notable changes to the Airport extension are documented in this file.
   - New **Airport: Show Terminal's Repository in Source Control** button in the Files view title.
   - New `airport.git.followTerminal` setting, on by default.
 
+### Fixed
+- **Several Codex terminals in the same folder now each resume their own session** ([#15]). Airport records each Codex terminal's session id and reopens it with `codex resume <id>`. Previously every terminal ran `codex resume --last`, so only one loaded and the rest were locked out. Terminals saved before this fix still use `--last` the first time.
+
 ## [0.1.6] - 2026-11-09
 
 ### Added
@@ -67,4 +70,5 @@ All notable changes to the Airport extension are documented in this file.
 [#11]: https://github.com/vignaesh01/airport-vscode/issues/11
 [#12]: https://github.com/vignaesh01/airport-vscode/pull/12
 [#13]: https://github.com/vignaesh01/airport-vscode/pull/13
+[#15]: https://github.com/vignaesh01/airport-vscode/issues/15
 [#16]: https://github.com/vignaesh01/airport-vscode/issues/16
