@@ -18,7 +18,13 @@ mostly viewed on a white background), and trim dead air from GIFs.
 | `icon-exited.png` | Icon crop | Tight crop of the gray `circle-outline` icon from a sidebar row, same size/background treatment as above. |
 | `files-view.gif` | GIF | The Files view panel showing a terminal's folder contents, with the sidebar terminal that's selected visible above it. |
 | `notification.png` | Screenshot | An OS-level notification popup ("this terminal needs you") triggered by Airport, with VS Code visible behind it. |
-| `terminal-context-menu.png` | Screenshot | Right-clicking a terminal row in the Terminals view with the context menu open, showing all five options in order: Duplicate Terminal, Duplicate Terminal with Another AI Agent, Rename, Open Folder in File Explorer, Close. |
+| `terminal-context-menu.png` | Screenshot | **Re-capture for 0.1.6.** Set a favourite agent first, then right-click a terminal row in the Terminals view with the context menu open, showing all six options in order: Duplicate Terminal, Duplicate Terminal with ⟨agent⟩ ★, Duplicate Terminal with Another AI Agent, Rename, Open Folder in File Explorer, Close. |
+| `favourite-agent-picker.gif` | GIF | **New in 0.1.6.** Click **+** in the Terminals view, hover an agent in the quick-pick and click its ☆. The agent jumps to the top with ★ and is preselected. Press Enter to open it. Optionally click ★ again to clear it. |
+| `notification-toggles.png` | Screenshot | **New in 0.1.6.** The Terminals view's **···** menu open, showing **Turn Off OS Notifications** and **Turn On Notifications** (the defaults: OS on, VS Code off). |
+| `source-control-follow.gif` | GIF | **New in 0.1.7.** Two terminals in two different git repos, neither of them a workspace folder. Select the first terminal in the Airport sidebar, open the Source Control view, and show the **Airport** section (`⟨terminal⟩ → ⟨repo⟩ (opened by Airport)`) with the repo listed below it. Hover the repo row to show the ✈ icon. Switch to the second terminal and show the repo swap. End by clicking the source-control icon in the Files view title (**Show Terminal's Repository in Source Control**). |
+
+Since 0.1.6, new terminals open in the editor pane instead of the terminal panel. If `hero.gif` or
+`new-terminal-picker.gif` still show a terminal opening in the bottom panel, re-record them.
 
 The four `icon-*.png` crops are the exact codicons Airport uses (see `src/terminal-tree-provider.ts`):
 `bell-dot` (needs you), `sync` (working), `check` (done), `circle-outline` (exited) — each tinted

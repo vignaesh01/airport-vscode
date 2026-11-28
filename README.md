@@ -58,17 +58,21 @@ on.
    ⟨your favourite⟩ ★**, **Duplicate Terminal with Another AI Agent** (pick a different agent to
    run in the copy), **Rename**, **Open Folder in File Explorer**, and **Close**.
 
-   ![Right-clicking a terminal to show Duplicate Terminal, Duplicate Terminal with Another AI Agent, Rename, Open Folder in File Explorer, and Close](media/terminal-context-menu.png)
+   ![Right-clicking a terminal to show Duplicate Terminal, Duplicate Terminal with your favourite agent, Duplicate Terminal with Another AI Agent, Rename, Open Folder in File Explorer, and Close](media/terminal-context-menu.png)
 
 **Favourite agent:** click the ☆ next to any agent in the agent picker to make it your favourite.
 It moves to the top of the picker and is preselected, so Enter picks it, and the terminal
 right-click menu gains **Duplicate Terminal with ⟨agent⟩ ★**. Click the ★ again to clear it, or
 change it under **Settings → Airport → Favorite Agent** (`airport.favoriteAgent`).
 
+![Clicking the star next to an agent in the picker to make it the favourite, which moves it to the top of the list](media/favourite-agent-picker.gif)
+
 When a terminal needs you or finishes a task, Airport sends an OS notification (on by default).
 In-window VS Code notifications are off by default. Toggle either one from the Terminals view's
 **···** menu or the Command Palette (**Airport: Turn On/Off OS Notifications** and **Airport: Turn
 On/Off Notifications**). Your choice is remembered across windows and workspaces.
+
+![The Terminals view's ··· menu with the Turn Off OS Notifications and Turn On Notifications toggles](media/notification-toggles.png)
 
 ![A notification telling you a terminal needs your attention](media/notification.png)
 
@@ -76,6 +80,8 @@ On/Off Notifications**). Your choice is remembered across windows and workspaces
 Control** view, even when the terminal's folder isn't a workspace folder. So you get all of
 built-in Git there: commit, stage and unstage, push, pull, fetch, merge, stash, diffs and file
 status. Switch to another terminal and Airport swaps in that terminal's repository.
+
+![Selecting a terminal in the Airport sidebar opens its repository in Source Control, with the Airport section naming the terminal, and switching terminals swaps the repository](media/source-control-follow.gif)
 
 - An **Airport** section in the Source Control view always shows which terminal's repository is
   there, for example `claude-api → my-repo (opened by Airport)`. Click it to jump back to the
