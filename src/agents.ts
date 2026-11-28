@@ -50,6 +50,38 @@ function detectAntigravityConversation(since: number, claimed: ReadonlySet<strin
   }
 }
 
+/**
+ * Codex writes each session to
+ * `$CODEX_HOME/sessions/YYYY/MM/DD/rollout-<timestamp>-<uuid>.jsonl`
+ * (CODEX_HOME defaults to ~/.codex). The uuid is what `codex resume` takes.
+ */
+function detectCodexSession(since: number, claimed: ReadonlySet<string>): string | undefined {
+  const root = join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'sessions')
+  const pad = (n: number) => String(n).padStart(2, '0')
+  // Look in the day folders for when the watch started and now, in both local
+  // time and UTC, so a session started around midnight is still found.
+  const dirs = new Set<string>()
+  for (const t of [since, Date.now()]) {
+    const d = new Date(t)
+    dirs.add(join(root, String(d.getFullYear()), pad(d.getMonth() + 1), pad(d.getDate())))
+    dirs.add(join(root, String(d.getUTCFullYear()), pad(d.getUTCMonth() + 1), pad(d.getUTCDate())))
+  }
+  const fresh: { id: string; born: number }[] = []
+  for (const dir of dirs) {
+    try {
+      for (const f of readdirSync(dir)) {
+        const m = /^rollout-.*-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jsonl$/i.exec(f)
+        if (!m || claimed.has(m[1])) continue
+        const born = statSync(join(dir, f)).birthtimeMs
+        if (born >= since - 1000) fresh.push({ id: m[1], born })
+      }
+    } catch {
+      // day folder doesn't exist yet
+    }
+  }
+  return fresh.sort((a, b) => a.born - b.born)[0]?.id
+}
+
 export interface AgentDefinition {
   id: string
   label: string
@@ -93,7 +125,15 @@ export const AGENTS: AgentDefinition[] = [
       return pinned ? `claude --session-id ${id}` : 'claude'
     }
   },
-  { id: 'codex', label: 'Codex', command: 'codex', resumeCommand: () => 'codex resume --last' },
+  {
+    id: 'codex',
+    label: 'Codex',
+    command: 'codex',
+    detectSessionId: detectCodexSession,
+    // Each terminal resumes its own session; `--last` would send every Codex
+    // terminal from the same folder to the same session (issue #15).
+    resumeCommand: (_id, _pinned, _folder, found) => (found ? `codex resume ${found}` : 'codex resume --last')
+  },
   {
     id: 'antigravity',
     label: 'Antigravity',
