@@ -2,6 +2,14 @@
 
 All notable changes to the Airport extension are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **Git operations for the selected terminal** ([#16]). Selecting a terminal opens its repository in VS Code's own **Source Control** view, even when the folder isn't a workspace folder, so commit, stage, unstage, push, pull, fetch, merge, stash, diffs and file status all work. Switching terminals swaps the repository Airport opened. Workspace folders' repositories are never closed.
+  - New **Airport** section in the Source Control view naming the selected terminal and its repository. The repository row also gets a ✈ icon. Click either to jump back to the terminal.
+  - New **Airport: Show Terminal's Repository in Source Control** button in the Files view title.
+  - New `airport.git.followTerminal` setting, on by default.
+
 ## [0.1.6] - 2026-11-09
 
 ### Added
@@ -59,3 +67,4 @@ All notable changes to the Airport extension are documented in this file.
 [#11]: https://github.com/vignaesh01/airport-vscode/issues/11
 [#12]: https://github.com/vignaesh01/airport-vscode/pull/12
 [#13]: https://github.com/vignaesh01/airport-vscode/pull/13
+[#16]: https://github.com/vignaesh01/airport-vscode/issues/16

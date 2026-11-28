@@ -4,6 +4,8 @@ import { TerminalManager } from './terminal-manager'
 import { TerminalTreeProvider } from './terminal-tree-provider'
 import { TerminalFilesProvider } from './terminal-files-provider'
 import { registerFileCommands } from './file-commands'
+import { ScmFollower } from './scm-follow'
+import { ScmTerminalViewProvider } from './scm-terminal-view'
 import { runNewTerminalFlow, pickAgent, getFavoriteAgent } from './new-terminal-flow'
 import { AGENTS } from './agents'
 import { DUPLICATE_WITH_FAVORITE_PREFIX, FAVORITE_AGENT_CONTEXT, FAVORITE_AGENT_SETTING } from './favorite-agent'
@@ -46,6 +48,30 @@ export function activate(context: vscode.ExtensionContext): void {
   registerFileCommands(context, filesProvider, filesView)
   context.subscriptions.push(
     vscode.commands.registerCommand('airport.filesRefresh', () => filesProvider.refresh())
+  )
+
+  const scmFollower = new ScmFollower(manager)
+  const scmTerminalView = new ScmTerminalViewProvider(scmFollower, manager, context.extensionUri)
+  context.subscriptions.push(
+    scmFollower,
+    scmTerminalView,
+    vscode.window.registerTreeDataProvider('airport.scmTerminal', scmTerminalView),
+    vscode.commands.registerCommand('airport.scm.show', () => scmFollower.showInSourceControl()),
+    // Clicked from the ✈ marker in Source Control: jump to the terminal that
+    // repo belongs to.
+    vscode.commands.registerCommand('airport.scm.revealTerminal', async () => {
+      const id = scmFollower.current?.terminalId ?? manager.getActiveId()
+      const terminal = id ? manager.list().find((t) => t.id === id) : undefined
+      if (!terminal) return
+      // Switch the sidebar from Source Control to Airport with the terminal
+      // selected, then bring the terminal itself forward (and focus it).
+      try {
+        await treeView.reveal(terminal, { select: true, focus: false })
+      } catch {
+        await vscode.commands.executeCommand(`${VIEW_ID}.focus`)
+      }
+      manager.setActive(terminal.id)
+    })
   )
 
   const updateHasActiveTerminalContext = (): void => {
