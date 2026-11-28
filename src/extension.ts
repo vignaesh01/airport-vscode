@@ -59,9 +59,18 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('airport.scm.show', () => scmFollower.showInSourceControl()),
     // Clicked from the ✈ marker in Source Control: jump to the terminal that
     // repo belongs to.
-    vscode.commands.registerCommand('airport.scm.revealTerminal', () => {
+    vscode.commands.registerCommand('airport.scm.revealTerminal', async () => {
       const id = scmFollower.current?.terminalId ?? manager.getActiveId()
-      if (id) manager.setActive(id)
+      const terminal = id ? manager.list().find((t) => t.id === id) : undefined
+      if (!terminal) return
+      // Switch the sidebar from Source Control to Airport with the terminal
+      // selected, then bring the terminal itself forward (and focus it).
+      try {
+        await treeView.reveal(terminal, { select: true, focus: false })
+      } catch {
+        await vscode.commands.executeCommand(`${VIEW_ID}.focus`)
+      }
+      manager.setActive(terminal.id)
     })
   )
 

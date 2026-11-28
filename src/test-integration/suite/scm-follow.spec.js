@@ -113,6 +113,14 @@ suite('ScmFollower (built-in git)', () => {
     assert.ok(isOpen(repoA))
   })
 
+  test('two terminals in the same folder: the selected one is credited, both ways', async () => {
+    manager.activate('a3', repoA) // same folder as a2
+    await waitFor(() => follower.current?.terminalId === 'a3')
+    manager.activate('a2')
+    await waitFor(() => follower.current?.terminalId === 'a2')
+    assert.ok(isOpen(repoA))
+  })
+
   test('a terminal in an already-open repo closes ours and never closes that repo', async () => {
     manager.activate('ws', wsRepo)
     await waitFor(() => !isOpen(repoA))

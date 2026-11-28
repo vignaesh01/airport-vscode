@@ -77,6 +77,11 @@ export class TerminalTreeProvider
     return this.manager.list()
   }
 
+  /** Flat list: every terminal is a root. Required for `TreeView.reveal`. */
+  getParent(): undefined {
+    return undefined
+  }
+
   handleDrag(source: readonly TerminalRecord[], dataTransfer: vscode.DataTransfer): void {
     dataTransfer.set(DRAG_MIME_TYPE, new vscode.DataTransferItem(source.map((t) => t.id)))
   }

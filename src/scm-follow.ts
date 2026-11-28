@@ -153,8 +153,18 @@ export class ScmFollower implements vscode.Disposable {
 
   /** `manager.onDidChange` fires on every status tick; only act when the active folder moves. */
   private syncIfFolderChanged(): void {
-    if (this.activeFolder() === this.lastFolder) return
-    this.sync()
+    if (this.activeFolder() !== this.lastFolder) {
+      this.sync()
+      return
+    }
+    // Same folder, different terminal (several terminals on one repo): no
+    // git work, but the Airport section and its click target must follow
+    // the newly selected terminal, not the one that first opened the repo.
+    const activeId = this.manager.getActiveId()
+    if (this.followed && activeId && this.followed.terminalId !== activeId) {
+      this.followed = { ...this.followed, terminalId: activeId }
+      this.onDidChangeEmitter.fire()
+    }
   }
 
   private sync(): void {
@@ -193,9 +203,14 @@ export class ScmFollower implements vscode.Disposable {
       await this.closeRepo(previous.uri)
     }
     this.setOwned(next)
+    // If the user moved to another terminal in the same folder while git was
+    // busy, credit that one: the folder check in syncIfFolderChanged won't
+    // fire again for it.
+    const activeId = this.manager.getActiveId()
+    const owner = activeId && folder && this.activeFolder() === folder ? activeId : terminalId
     this.followed =
-      root && terminalId && (next || openRoots.has(rootKey(root)))
-        ? { terminalId, root, openedByAirport: next !== null }
+      root && owner && (next || openRoots.has(rootKey(root)))
+        ? { terminalId: owner, root, openedByAirport: next !== null }
         : null
     this.onDidChangeEmitter.fire()
   }
