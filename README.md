@@ -15,7 +15,7 @@ across as many projects as you like in one window, and see at a glance which one
 
 </div>
 
-![Three agent terminals in the Airport sidebar: a test run finishes and its status flips to a red bell, then clicking it jumps straight to the question it is waiting on](media/hero.gif)
+![Claude Code, Codex and a shell side by side in the Airport sidebar: Claude and Codex each work on a question and answer it, and the shell's red bell shows it is waiting on a prompt](media/hero.gif)
 
 ## Why Airport?
 
