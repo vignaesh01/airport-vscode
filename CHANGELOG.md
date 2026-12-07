@@ -2,16 +2,16 @@
 
 All notable changes to the Airport extension are documented in this file.
 
-## [Unreleased]
+## [0.1.7] - 2026-11-28
 
 ### Added
-- **Git operations for the selected terminal** ([#16]). Selecting a terminal opens its repository in VS Code's own **Source Control** view, even when the folder isn't a workspace folder, so commit, stage, unstage, push, pull, fetch, merge, stash, diffs and file status all work. Switching terminals swaps the repository Airport opened. Workspace folders' repositories are never closed.
+- **Git operations for the selected terminal** ([#16], [#17]). Selecting a terminal opens its repository in VS Code's own **Source Control** view, even when the folder isn't a workspace folder, so commit, stage, unstage, push, pull, fetch, merge, stash, diffs and file status all work. Switching terminals swaps the repository Airport opened. Workspace folders' repositories are never closed.
   - New **Airport** section in the Source Control view naming the selected terminal and its repository. The repository row also gets a ✈ icon. Click either to jump back to the terminal.
   - New **Airport: Show Terminal's Repository in Source Control** button in the Files view title.
   - New `airport.git.followTerminal` setting, on by default.
 
 ### Fixed
-- **Several Codex terminals in the same folder now each resume their own session** ([#15]). Airport records each Codex terminal's session id and reopens it with `codex resume <id>`. Previously every terminal ran `codex resume --last`, so only one loaded and the rest were locked out. Terminals saved before this fix still use `--last` the first time.
+- **Several Codex terminals in the same folder now each resume their own session** ([#15], [#18]). Airport records each Codex terminal's session id and reopens it with `codex resume <id>`. Previously every terminal ran `codex resume --last`, so only one loaded and the rest were locked out. Terminals saved before this fix still use `--last` the first time.
 
 ## [0.1.6] - 2026-11-09
 
@@ -72,3 +72,5 @@ All notable changes to the Airport extension are documented in this file.
 [#13]: https://github.com/vignaesh01/airport-vscode/pull/13
 [#15]: https://github.com/vignaesh01/airport-vscode/issues/15
 [#16]: https://github.com/vignaesh01/airport-vscode/issues/16
+[#17]: https://github.com/vignaesh01/airport-vscode/pull/17
+[#18]: https://github.com/vignaesh01/airport-vscode/pull/18
